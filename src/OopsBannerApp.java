@@ -1,7 +1,7 @@
 public class OopsBannerApp {
 
     public static void main(String[] args) {
-        // 1. Define a String array with a size equal to the number of lines (7)
+        // 1. Define a String array with a size equal to the number of lines
         String[] lines = new String[7];
 
         // 2. Populate each index of the array using String.join()
