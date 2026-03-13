@@ -1,63 +1,55 @@
-/**
- * OOPSBannerApp
- * Prints the word OOPS in banner format using CharacterPatternMap inner class
- */
-public class OOPSBannerApp {
+import java.util.HashMap;
+import java.util.Map;
 
-    /**
-     * Inner Static Class to store character and its banner pattern
-     */
-    static class CharacterPatternMap {
+class BannerApp {
 
-        private char character;
-        private String[] pattern;
+    // Method to build character pattern map
+    public static Map<Character, String[]> buildCharacterMap() {
 
-        /**
-         * Constructor
-         */
-        public CharacterPatternMap(char character, String[] pattern) {
-            this.character = character;
-            this.pattern = pattern;
-        }
+        Map<Character, String[]> map = new HashMap<>();
 
-        /**
-         * Getter for character
-         */
-        public char getCharacter() {
-            return character;
-        }
+        // Pattern for O
+        map.put('O', new String[]{
+                " *** ",
+                "*   *",
+                "*   *",
+                "*   *",
+                " *** "
+        });
 
-        /**
-         * Getter for pattern
-         */
-        public String[] getPattern() {
-            return pattern;
-        }
+        // Pattern for P
+        map.put('P', new String[]{
+                "**** ",
+                "*   *",
+                "**** ",
+                "*    ",
+                "*    "
+        });
+
+        // Pattern for S
+        map.put('S', new String[]{
+                " ****",
+                "*    ",
+                " *** ",
+                "    *",
+                "**** "
+        });
+
+        return map;
     }
 
-    /**
-     * Method to get pattern for a given character
-     */
-    public static String[] getCharacterPattern(char ch, CharacterPatternMap[] maps) {
-        for (CharacterPatternMap map : maps) {
-            if (map.getCharacter() == ch) {
-                return map.getPattern();
-            }
-        }
-        return new String[7];
-    }
+    // Method to display banner
+    public static void renderBanner(String word, Map<Character, String[]> map) {
 
-    /**
-     * Method to print banner
-     */
-    public static void printBanner(String text, CharacterPatternMap[] maps) {
+        int rows = 5;
 
-        for (int i = 0; i < 7; i++) {
+        for (int i = 0; i < rows; i++) {
 
             StringBuilder line = new StringBuilder();
 
-            for (char ch : text.toCharArray()) {
-                String[] pattern = getCharacterPattern(ch, maps);
+            for (char ch : word.toCharArray()) {
+
+                String[] pattern = map.get(ch);
                 line.append(pattern[i]).append("  ");
             }
 
@@ -65,47 +57,13 @@ public class OOPSBannerApp {
         }
     }
 
-    /**
-     * Main Method
-     */
+    // Main method
     public static void main(String[] args) {
 
-        String[] O = {
-                " ***** ",
-                "*     *",
-                "*     *",
-                "*     *",
-                "*     *",
-                "*     *",
-                " ***** "
-        };
+        Map<Character, String[]> characterMap = buildCharacterMap();
 
-        String[] P = {
-                " ***** ",
-                "*     *",
-                "*     *",
-                " ***** ",
-                "*      ",
-                "*      ",
-                "*      "
-        };
+        String message = "OOPS";
 
-        String[] S = {
-                " ***** ",
-                "*      ",
-                "*      ",
-                " ***** ",
-                "      *",
-                "      *",
-                " ***** "
-        };
-
-        CharacterPatternMap[] maps = {
-                new CharacterPatternMap('O', O),
-                new CharacterPatternMap('P', P),
-                new CharacterPatternMap('S', S)
-        };
-
-        printBanner("OOPS", maps);
+        renderBanner(message, characterMap);
     }
 }
